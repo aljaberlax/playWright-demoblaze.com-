@@ -8,9 +8,9 @@ test("locators", async ({ page }) => {
   await page.click("id=login2");
   await page.waitForTimeout(1000);
   await page.fill("#loginusername", "jaber");
-
-  await page.fill("input[id='loginpassword', 'jaber@123']");
-
+  await page.waitForTimeout(1000);
+  await page.fill("input[id='loginpassword']", "jaber@123");
+  await page.waitForTimeout(1000);
   await page.click("//button[normalize-space()='Log in']");
 
   const logoutlink = await page.locator(
